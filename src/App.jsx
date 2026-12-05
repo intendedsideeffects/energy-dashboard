@@ -1,4 +1,7 @@
 import "./App.css";
+import { ResponsiveStackedAreaChart } from "./components/StackedAreaChart";
+import { Legend } from "./components/Legend";
+import { data } from "./data/energy.js";
 
 export default function App() {
   return (
@@ -9,7 +12,15 @@ export default function App() {
       </header>
 
       <div className="dashboard-grid">
-        <div className="widget stacked-area">Stacked Area Chart</div>
+        <section className="stacked-area">
+          <h2>Global energy consumption</h2>
+
+          <Legend />
+
+          <div className="widget">
+            <ResponsiveStackedAreaChart data={data} />
+          </div>
+        </section>
 
         <div className="widget barplot">Barplot</div>
 

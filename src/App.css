@@ -19,7 +19,8 @@
 
 .stacked-area {
   grid-column: 1 / -1;
-  background-color: salmon;
+  background-color: white;
+  min-width: 0;
 }
 
 .barplot {
@@ -33,6 +34,31 @@
 .line-chart {
   grid-column: 1 / -1;
   background-color: goldenrod;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
