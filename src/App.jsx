@@ -1,6 +1,7 @@
 import "./App.css";
 import { ResponsiveStackedAreaChart } from "./components/StackedAreaChart";
 import { ResponsiveBarplot } from "./components/Barplot";
+import { ResponsiveDonutChart } from "./components/DonutChart";
 import { Legend } from "./components/Legend";
 import { data } from "./data/energy.js";
 
@@ -31,7 +32,13 @@ export default function App() {
           </div>
         </section>
 
-        <div className="widget donut">Donut Chart</div>
+        <section className="donut">
+          <h2>Global energy mix in 2024</h2>
+
+          <div className="widget">
+            <ResponsiveDonutChart data={data} year={2024} />
+          </div>
+        </section>
 
         <div className="widget line-chart">Line Chart</div>
       </div>

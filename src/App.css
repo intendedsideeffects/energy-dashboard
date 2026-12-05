@@ -29,7 +29,8 @@
 }
 
 .donut {
-  background-color: seagreen;
+  background-color: white;
+  min-width: 0;
 }
 
 .line-chart {
