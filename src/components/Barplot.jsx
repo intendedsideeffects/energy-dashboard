@@ -13,7 +13,7 @@ export const ResponsiveBarplot = (props) => {
   );
 };
 
-const Barplot = ({ width, height, data, color = "#4e79a7" }) => {
+const Barplot = ({ width, height, data, year = 2024, color = "#4e79a7" }) => {
   if (width === 0 || height === 0) {
     return null;
   }
@@ -34,7 +34,7 @@ const Barplot = ({ width, height, data, color = "#4e79a7" }) => {
 
   // Filter and sort data
   const countryData = data
-    .filter((d) => d.year === 2024 && d.country !== "World")
+    .filter((d) => d.year === year && d.country !== "World")
     .sort((a, b) => b.primary_energy - a.primary_energy)
     .slice(0, 10);
 

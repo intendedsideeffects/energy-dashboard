@@ -1,18 +1,26 @@
+import { useState } from "react";
 import "./App.css";
+
 import { ResponsiveStackedAreaChart } from "./components/StackedAreaChart";
 import { ResponsiveBarplot } from "./components/Barplot";
 import { ResponsiveDonutChart } from "./components/DonutChart";
 import { ResponsiveLineChart } from "./components/LineChart";
 import { Legend } from "./components/Legend.jsx";
+import { YearSelector } from "./components/YearSelector";
+
 import { data } from "./data/energy.js";
 
 export default function App() {
-  const world2024 = data.find((d) => d.country === "World" && d.year === 2024);
+  const [selectedYear, setSelectedYear] = useState(2024);
 
-  const totalEnergy = world2024.primary_energy;
+  const worldData = data.find(
+    (d) => d.country === "World" && d.year === selectedYear,
+  );
+
+  const totalEnergy = worldData.primary_energy;
 
   const fossilShare =
-    ((world2024.coal + world2024.oil + world2024.gas) / totalEnergy) * 100;
+    ((worldData.coal + worldData.oil + worldData.gas) / totalEnergy) * 100;
 
   return (
     <main className="dashboard">
@@ -22,24 +30,28 @@ export default function App() {
           <span>1965–2024</span>
         </div>
 
-        <h1>A world powered by energy.</h1>
+        <h1>The energy paradox.</h1>
 
         <p className="intro">
-          Six decades of consumption, transformation and the changing global
-          energy mix.
+          The world is consuming more energy than ever. But is it really
+          transitioning?
         </p>
+
+        <YearSelector year={selectedYear} onYearChange={setSelectedYear} />
 
         <div className="metrics">
           <div className="metric">
             <span className="metric-value">
               {Math.round(totalEnergy).toLocaleString("en-US")}
             </span>
-            <span className="metric-label">TWh consumed in 2024</span>
+            <span className="metric-label">TWh consumed in {selectedYear}</span>
           </div>
 
           <div className="metric">
             <span className="metric-value">{fossilShare.toFixed(1)}%</span>
-            <span className="metric-label">Fossil fuel share in 2024</span>
+            <span className="metric-label">
+              Fossil fuel share in {selectedYear}
+            </span>
           </div>
 
           <div className="metric">
@@ -51,12 +63,12 @@ export default function App() {
 
       <div className="dashboard-grid">
         <section className="chart-section stacked-area">
-          <span className="eyebrow">01 / GLOBAL CONSUMPTION</span>
+          <span className="eyebrow">01 / THE GROWING APPETITE</span>
 
-          <h2>The evolution of our energy mix</h2>
+          <h2>A world hungry for energy</h2>
 
           <p className="chart-description">
-            Global energy consumption by source, 1965–2024.
+            Six decades of growing global energy consumption.
           </p>
 
           <Legend />
@@ -67,42 +79,47 @@ export default function App() {
         </section>
 
         <section className="chart-section barplot">
-          <span className="eyebrow">02 / GEOGRAPHY</span>
+          <span className="eyebrow">02 / THE GEOGRAPHY OF ENERGY</span>
 
-          <h2>Who consumes the most?</h2>
+          <h2>An unevenly powered world</h2>
 
           <p className="chart-description">
-            The ten largest energy-consuming countries in 2024.
+            The ten largest energy-consuming countries in {selectedYear}.
           </p>
 
           <div className="widget">
-            <ResponsiveBarplot data={data} color="#343A3D" />
+            <ResponsiveBarplot
+              data={data}
+              year={selectedYear}
+              color="#343A3D"
+            />
           </div>
         </section>
 
         <section className="chart-section donut">
-          <span className="eyebrow">03 / COMPOSITION</span>
+          <span className="eyebrow">03 / THE FOSSIL DEPENDENCY</span>
 
-          <h2>The energy mix today</h2>
+          <h2>Still powered by the past</h2>
 
           <p className="chart-description">
-            The distribution of global energy consumption in 2024.
+            In {selectedYear}, fossil fuels accounted for{" "}
+            {fossilShare.toFixed(1)}% of global primary energy consumption.
           </p>
 
           <div className="widget">
-            <ResponsiveDonutChart data={data} year={2024} />
+            <ResponsiveDonutChart data={data} year={selectedYear} />
           </div>
 
           <Legend />
         </section>
 
         <section className="chart-section line-chart">
-          <span className="eyebrow">04 / TRANSFORMATION</span>
+          <span className="eyebrow">04 / THE TRANSITION</span>
 
-          <h2>The rise of renewables</h2>
+          <h2>A transition or an addition?</h2>
 
           <p className="chart-description">
-            The development of renewable energy consumption over six decades.
+            The development of renewable energy consumption from 1965 to 2024.
           </p>
 
           <Legend
