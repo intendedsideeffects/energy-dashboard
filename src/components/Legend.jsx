@@ -1,9 +1,9 @@
 import { energyKeys, energyColors, energyLabels } from "../data/energy-config";
 
-export const Legend = () => {
+export const Legend = ({ keys = energyKeys }) => {
   return (
     <div className="legend">
-      {energyKeys.map((key) => (
+      {keys.map((key) => (
         <div className="legend-item" key={key}>
           <span
             className="legend-color"

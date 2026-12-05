@@ -11,15 +11,15 @@ export const energyKeys = [
 ];
 
 export const energyColors = {
-  coal: "#4e79a7",
-  oil: "#f28e2b",
-  gas: "#e15759",
-  nuclear: "#76b7b2",
-  hydro: "#59a14f",
-  solar: "#edc949",
-  wind: "#af7aa1",
-  biofuel: "#ff9da7",
-  other_renewable: "#9c755f",
+  coal: "#343A3D",
+  oil: "#806044",
+  gas: "#C19A72",
+  nuclear: "#A69AAF",
+  hydro: "#527E9C",
+  solar: "#DDBB45",
+  wind: "#438B79",
+  biofuel: "#81934E",
+  other_renewable: "#B3BDA0",
 };
 
 export const energyLabels = {
