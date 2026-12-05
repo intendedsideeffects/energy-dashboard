@@ -3,6 +3,23 @@ import { ResponsiveStoryAreaChart } from "./StoryAreaChart";
 
 import { countryData, formatTWh } from "../data/energy-story";
 
+const selectedCountries = [
+  "China",
+  "India",
+  "Vietnam",
+  "Saudi Arabia",
+  "United States",
+  "Brazil",
+  "France",
+  "Poland",
+  "Germany",
+  "United Kingdom",
+];
+
+const selectedCountryData = selectedCountries
+  .map((name) => countryData.find((d) => d.country === name))
+  .filter(Boolean);
+
 export const CountrySmallMultiples = () => {
   const [hoveredYear, setHoveredYear] = useState(null);
 
@@ -11,7 +28,7 @@ export const CountrySmallMultiples = () => {
       <div className="multiples-year">{hoveredYear ?? "1965–2024"}</div>
 
       <div className="country-grid">
-        {countryData.map(({ country, values }) => {
+        {selectedCountryData.map(({ country, values }) => {
           const activeData = values.find((d) => d.year === hoveredYear);
 
           return (
