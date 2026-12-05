@@ -1,20 +1,15 @@
 import { useRef } from "react";
 import * as d3 from "d3";
 import { useDimensions } from "../hooks/use-dimensions";
-import {
-  energyGroups,
-  colors,
-  labels,
-  formatNumber,
-} from "../data/energy-summary";
+import { formatNumber } from "../data/energy-summary";
 
 const EnergySquares = ({ width, height, data }) => {
   if (!width || !height) return null;
 
   const margin = {
-    top: 35,
+    top: 12,
     right: 4,
-    bottom: 35,
+    bottom: 38,
     left: 4,
   };
 
@@ -41,59 +36,62 @@ const EnergySquares = ({ width, height, data }) => {
 
   const sizeScale = d3.scaleSqrt().domain([0, maxTotal]).range([0, maxSize]);
 
-  const totalWidth =
-    d3.sum(data, (d) => sizeScale(d.total)) + gap * (data.length - 1);
-
   const baseline = margin.top + boundsHeight;
 
-  let currentX = margin.left + (boundsWidth - totalWidth) / 2;
+  let currentX = margin.left;
 
   return (
     <svg
       width={width}
       height={height}
       role="img"
-      aria-label="Absolute global energy consumption in 1965 and 2024"
+      aria-label="Comparison of total energy consumption in 1965 and 2024"
     >
-      {data.map((d) => {
+      {data.map((d, index) => {
         const size = sizeScale(d.total);
+
         const x = currentX;
         const y = baseline - size;
 
         currentX += size + gap;
 
-        const groupTotal = d3.sum(energyGroups, (key) => d[key]);
-
-        let currentY = baseline;
+        const isFirst = index === 0;
 
         return (
           <g key={d.year}>
-            {energyGroups.map((key) => {
-              const segmentHeight = (d[key] / groupTotal) * size;
+            <rect
+              x={x}
+              y={y}
+              width={size}
+              height={size}
+              fill={isFirst ? "#A4A8A2" : "#242625"}
+            >
+              <title>
+                {d.year}: {formatNumber(d.total)} TWh
+              </title>
+            </rect>
 
-              currentY -= segmentHeight;
-
-              return (
-                <rect
-                  key={key}
-                  x={x}
-                  y={currentY}
-                  width={size}
-                  height={segmentHeight}
-                  fill={colors[key]}
-                >
-                  <title>
-                    {labels[key]}: {formatNumber(d[key])} TWh
-                  </title>
-                </rect>
-              );
-            })}
-
-            <text x={x} y={y - 12} className="square-value">
-              {formatNumber(d.total)} TWh
+            <text
+              x={x + size * 0.07}
+              y={y + size * 0.2}
+              fontSize={Math.min(42, size * 0.17)}
+              fontWeight={400}
+              letterSpacing="-0.04em"
+              fill={isFirst ? "#242625" : "#F5F3EE"}
+            >
+              {formatNumber(d.total)}
             </text>
 
-            <text x={x} y={baseline + 24} className="square-year">
+            <text
+              x={x + size * 0.07}
+              y={y + size * 0.29}
+              fontSize={Math.min(15, size * 0.09)}
+              fill={isFirst ? "#242625" : "#F5F3EE"}
+            >
+              TWh
+            </text>
+
+            <text x={x} y={baseline + 26} className="chart-year">
               {d.year}
             </text>
           </g>
