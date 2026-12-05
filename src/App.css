@@ -24,7 +24,8 @@
 }
 
 .barplot {
-  background-color: cornflowerblue;
+  background-color: white;
+  min-width: 0;
 }
 
 .donut {

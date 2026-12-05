@@ -1,5 +1,6 @@
 import "./App.css";
 import { ResponsiveStackedAreaChart } from "./components/StackedAreaChart";
+import { ResponsiveBarplot } from "./components/Barplot";
 import { Legend } from "./components/Legend";
 import { data } from "./data/energy.js";
 
@@ -22,7 +23,13 @@ export default function App() {
           </div>
         </section>
 
-        <div className="widget barplot">Barplot</div>
+        <section className="barplot">
+          <h2>Top 10 energy-consuming countries in 2024</h2>
+
+          <div className="widget">
+            <ResponsiveBarplot data={data} color="#4e79a7" />
+          </div>
+        </section>
 
         <div className="widget donut">Donut Chart</div>
 
