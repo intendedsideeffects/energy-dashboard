@@ -1,15 +1,15 @@
-import { energyKeys, energyColors, energyLabels } from "../data/energy-config";
+import { energyGroups, colors, labels } from "../data/energy-summary";
 
-export const Legend = ({ keys = energyKeys }) => {
+export const Legend = () => {
   return (
     <div className="legend">
-      {keys.map((key) => (
+      {energyGroups.map((key) => (
         <div className="legend-item" key={key}>
           <span
-            className="legend-color"
-            style={{ backgroundColor: energyColors[key] }}
+            className="legend-swatch"
+            style={{ backgroundColor: colors[key] }}
           />
-          <span>{energyLabels[key]}</span>
+          <span>{labels[key]}</span>
         </div>
       ))}
     </div>

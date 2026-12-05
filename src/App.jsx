@@ -1,152 +1,134 @@
-import { useState } from "react";
+import { ResponsiveWaffleChart } from "./components/WaffleChart";
+import { ResponsiveEnergySquares } from "./components/EnergySquares";
+import { Legend } from "./components/Legend";
+
+import {
+  firstYear,
+  lastYear,
+  fossilGrowth,
+  formatShare,
+} from "./data/energy-summary";
+
 import "./App.css";
 
-import { ResponsiveStackedAreaChart } from "./components/StackedAreaChart";
-import { ResponsiveBarplot } from "./components/Barplot";
-import { ResponsiveDonutChart } from "./components/DonutChart";
-import { ResponsiveLineChart } from "./components/LineChart";
-import { Legend } from "./components/Legend.jsx";
-import { YearSelector } from "./components/YearSelector";
-
-import { data } from "./data/energy.js";
-
-export default function App() {
-  const [selectedYear, setSelectedYear] = useState(2024);
-
-  const worldData = data.find(
-    (d) => d.country === "World" && d.year === selectedYear,
-  );
-
-  const totalEnergy = worldData.primary_energy;
-
-  const fossilShare =
-    ((worldData.coal + worldData.oil + worldData.gas) / totalEnergy) * 100;
-
+function App() {
   return (
-    <main className="dashboard">
+    <main className="article">
+      {/* Chapter 1: The present */}
+
       <header className="hero">
-        <div className="masthead">
-          <span>ENERGY / GLOBAL PERSPECTIVES</span>
-          <span>1965–2024</span>
-        </div>
+        <div className="eyebrow">Global energy / {lastYear.year}</div>
 
-        <h1>The energy paradox.</h1>
+        <h1>The age of fossils.</h1>
 
-        <p className="intro">
-          The world is consuming more energy than ever. But is it really
-          transitioning?
+        <p className="hero-intro">
+          After decades of renewable growth, the world still runs on fossil
+          fuels.
         </p>
 
-        <YearSelector year={selectedYear} onYearChange={setSelectedYear} />
+        <figure className="hero-figure">
+          <div className="hero-visual">
+            <div className="hero-waffle">
+              <ResponsiveWaffleChart data={lastYear} />
+            </div>
 
-        <div className="metrics">
-          <div className="metric">
-            <span className="metric-value">
-              {Math.round(totalEnergy).toLocaleString("en-US")}
-            </span>
-            <span className="metric-label">TWh consumed in {selectedYear}</span>
+            <div className="hero-statistic">
+              <span className="hero-number">
+                {formatShare(lastYear.fossil, lastYear.total)}
+              </span>
+
+              <span className="hero-label">Fossil fuels</span>
+            </div>
           </div>
 
-          <div className="metric">
-            <span className="metric-value">{fossilShare.toFixed(1)}%</span>
-            <span className="metric-label">
-              Fossil fuel share in {selectedYear}
-            </span>
-          </div>
+          <figcaption>
+            <Legend />
+          </figcaption>
+        </figure>
 
-          <div className="metric">
-            <span className="metric-value">60</span>
-            <span className="metric-label">Years of energy data</span>
-          </div>
-        </div>
+        <p className="source">
+          Global primary energy consumption · Our World in Data
+        </p>
       </header>
 
-      <div className="dashboard-grid">
-        <section className="chart-section stacked-area">
-          <span className="eyebrow">01 / THE GROWING APPETITE</span>
+      {/* Chapter 2: Relative change */}
 
-          <h2>A world hungry for energy</h2>
+      <section className="chapter">
+        <div className="eyebrow">The changing energy mix</div>
 
-          <p className="chart-description">
-            Six decades of growing global energy consumption.
-          </p>
+        <h2>Things are changing.</h2>
 
-          <Legend />
+        <p className="chapter-intro">
+          Renewables account for a growing share of global energy consumption.
+          The fossil share is smaller than it was in 1965.
+        </p>
 
-          <div className="widget">
-            <ResponsiveStackedAreaChart data={data} />
+        <figure className="comparison">
+          {[firstYear, lastYear].map((d) => (
+            <div className="comparison-item" key={d.year}>
+              <span className="comparison-year">{d.year}</span>
+
+              <div className="comparison-waffle">
+                <ResponsiveWaffleChart data={d} />
+              </div>
+
+              <div className="comparison-statistic">
+                <span className="comparison-number">
+                  {formatShare(d.fossil, d.total)}
+                </span>
+
+                <span>Fossil fuels</span>
+              </div>
+            </div>
+          ))}
+        </figure>
+
+        <Legend />
+      </section>
+
+      {/* Chapter 3: Absolute change */}
+
+      <section className="chapter">
+        <div className="eyebrow">Beyond percentages</div>
+
+        <h2>But the world has grown.</h2>
+
+        <p className="chapter-intro">
+          A smaller share does not necessarily mean less consumption. The world
+          now uses more than four times as much energy as it did in 1965.
+        </p>
+
+        <figure className="absolute-figure">
+          <div className="absolute-chart">
+            <ResponsiveEnergySquares data={[firstYear, lastYear]} />
           </div>
-        </section>
 
-        <section className="chart-section barplot">
-          <span className="eyebrow">02 / THE GEOGRAPHY OF ENERGY</span>
+          <div className="absolute-statistic">
+            <span className="absolute-number">
+              +{Math.round(fossilGrowth)}%
+            </span>
 
-          <h2>An unevenly powered world</h2>
-
-          <p className="chart-description">
-            The ten largest energy-consuming countries in {selectedYear}.
-          </p>
-
-          <div className="widget">
-            <ResponsiveBarplot
-              data={data}
-              year={selectedYear}
-              color="#343A3D"
-            />
+            <span>Fossil energy consumption</span>
           </div>
-        </section>
+        </figure>
 
-        <section className="chart-section donut">
-          <span className="eyebrow">03 / THE FOSSIL DEPENDENCY</span>
+        <Legend />
+      </section>
 
-          <h2>Still powered by the past</h2>
+      {/* Conclusion */}
 
-          <p className="chart-description">
-            In {selectedYear}, fossil fuels accounted for{" "}
-            {fossilShare.toFixed(1)}% of global primary energy consumption.
-          </p>
-
-          <div className="widget">
-            <ResponsiveDonutChart data={data} year={selectedYear} />
-          </div>
-
-          <Legend />
-        </section>
-
-        <section className="chart-section line-chart">
-          <span className="eyebrow">04 / THE TRANSITION</span>
-
-          <h2>A transition or an addition?</h2>
-
-          <p className="chart-description">
-            The development of renewable energy consumption from 1965 to 2024.
-          </p>
-
-          <Legend
-            keys={["hydro", "solar", "wind", "biofuel", "other_renewable"]}
-          />
-
-          <div className="widget">
-            <ResponsiveLineChart data={data} />
-          </div>
-        </section>
-      </div>
+      <section className="conclusion">
+        <p>
+          A smaller share of a much larger whole is not necessarily a reduction.
+        </p>
+      </section>
 
       <footer>
-        <div>
-          Source:{" "}
-          <a
-            href="https://ourworldindata.org/energy"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Our World in Data
-          </a>
-          {" · CC BY 4.0"}
-        </div>
-
-        <span>intendedsideeffects / 2026</span>
+        Source: Our World in Data · Global primary energy consumption ·
+        1965–2024
       </footer>
     </main>
   );
 }
+
+export default App;

@@ -1,127 +1,83 @@
-.dashboard {
+.article {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 48px 56px;
+  padding: 48px 6% 40px;
 }
 
-/* Header */
+/* Typography */
 
-.hero {
-  margin-bottom: 56px;
-}
-
-.masthead {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--ink);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+.eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
 }
 
 h1 {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(42px, 6vw, 88px);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin: 36px 0 20px;
-}
-
-.intro {
-  max-width: 650px;
-  font-size: clamp(15px, 2vw, 19px);
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-/* Key metrics */
-
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 40px;
-}
-
-.metric {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid var(--grid);
-  padding-top: 16px;
-  min-width: 0;
-}
-
-.metric-value {
-  font-size: clamp(28px, 4vw, 52px);
-  font-weight: 400;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-label {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-/* Dashboard layout */
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 40px;
-}
-
-.chart-section {
-  min-width: 0;
-  border-top: 1px solid var(--ink);
-  padding-top: 20px;
-}
-
-.stacked-area,
-.line-chart {
-  grid-column: 1 / -1;
-}
-
-.widget {
-  width: 100%;
-  height: 350px;
-  min-width: 0;
-}
-
-.stacked-area .widget {
-  height: 420px;
-}
-
-/* Chart typography */
-
-.eyebrow {
-  display: block;
-  font-size: 10px;
+  font-size: clamp(52px, 8vw, 116px);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-  margin-bottom: 12px;
+  line-height: 0.95;
+  letter-spacing: -0.07em;
 }
 
 h2 {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(25px, 3vw, 36px);
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 10px;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
 }
 
-.chart-description {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-  margin-bottom: 24px;
+.hero-intro,
+.chapter-intro {
+  max-width: 760px;
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  margin-top: 24px;
+}
+
+/* Chapter 1 */
+
+.hero {
+  min-height: calc(100svh - 88px);
+}
+
+.hero-figure {
+  margin-top: 48px;
+}
+
+.hero-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-waffle {
+  width: 100%;
+  height: clamp(180px, 32vh, 360px);
+  min-width: 0;
+}
+
+.hero-statistic {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.hero-number {
+  font-size: clamp(76px, 9vw, 136px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+
+.hero-label {
+  font-size: 20px;
 }
 
 /* Legend */
@@ -129,138 +85,247 @@ h2 {
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  gap: 8px;
+  font-size: 13px;
 }
 
-.legend-color {
-  width: 10px;
-  height: 10px;
+.legend-swatch {
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
 }
 
-/* Footer */
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  border-top: 1px solid var(--ink);
-  margin-top: 56px;
-  padding-top: 20px;
+.source {
+  margin-top: 20px;
   font-size: 11px;
   color: var(--muted);
 }
 
-footer a {
-  color: var(--ink);
-  text-decoration: none;
+/* Chapters */
+
+.chapter {
+  padding-top: 120px;
+  padding-bottom: 80px;
 }
 
-footer a:hover {
-  text-decoration: underline;
+.chapter .eyebrow {
+  margin-bottom: 18px;
+}
+
+/* Chapter 2 */
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.comparison-item {
+  min-width: 0;
+}
+
+.comparison-year {
+  display: block;
+  font-family: "Space Mono", monospace;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.comparison-waffle {
+  width: 100%;
+  height: clamp(110px, 14vw, 190px);
+  min-width: 0;
+}
+
+.comparison-statistic {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.comparison-number {
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+/* Chapter 3 */
+
+.absolute-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.absolute-chart {
+  width: 100%;
+  height: clamp(300px, 42vw, 540px);
+  min-width: 0;
+}
+
+.absolute-statistic {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.absolute-number {
+  font-size: clamp(54px, 6vw, 96px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.square-value {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.square-year {
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+/* Conclusion */
+
+.conclusion {
+  max-width: 1000px;
+  padding: 100px 0;
+}
+
+.conclusion p {
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+footer {
+  padding-top: 24px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .hero-visual,
+  .absolute-figure {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 28px;
+  }
+
+  .hero-number {
+    font-size: 84px;
+  }
+
+  .comparison {
+    gap: 28px;
+  }
+
+  .chapter {
+    padding-top: 90px;
+    padding-bottom: 60px;
+  }
 }
 
 /* Mobile */
 
-@media (max-width: 768px) {
-  .dashboard {
-    padding: 24px 20px;
+@media (max-width: 700px) {
+  .article {
+    padding: 28px 20px;
   }
 
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 20px;
   }
 
   .hero {
-    margin-bottom: 36px;
+    min-height: auto;
   }
 
-  .metrics {
+  .hero-visual,
+  .absolute-figure {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero-figure {
+    margin-top: 32px;
+  }
+
+  .hero-waffle {
+    height: 160px;
+  }
+
+  .hero-statistic {
+    flex-direction: row;
+    align-items: baseline;
     gap: 16px;
   }
 
-  .masthead {
-    font-size: 9px;
-    letter-spacing: 0.08em;
+  .hero-number {
+    font-size: 76px;
   }
 
-  .widget,
-  .stacked-area .widget {
-    height: 320px;
-  }
-}
-
-@media (max-width: 480px) {
-  .metrics {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .hero-label {
+    font-size: 16px;
   }
 
-  .metric-value {
-    font-size: 38px;
+  .comparison {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 32px;
+  }
+
+  .comparison-waffle {
+    height: 140px;
+  }
+
+  .absolute-chart {
+    height: 300px;
+  }
+
+  .absolute-statistic {
+    padding-left: 4px;
+  }
+
+  .square-value {
+    font-size: 10px;
+  }
+
+  .chapter {
+    padding-top: 80px;
+    padding-bottom: 24px;
   }
 
   .legend {
-    gap: 8px 12px;
+    gap: 10px 16px;
   }
-}
 
-/* Year selector */
+  .legend-item {
+    font-size: 11px;
+  }
 
-.year-selector {
-  margin-top: 40px;
-  padding: 20px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--grid);
-}
-
-.year-selector-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.year-selector-header label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.selected-year {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 42px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.year-selector input[type="range"] {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--ink);
-  cursor: pointer;
-}
-
-.year-range {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.metrics {
-  margin-top: 24px;
+  .conclusion {
+    padding: 80px 0;
+  }
 }
