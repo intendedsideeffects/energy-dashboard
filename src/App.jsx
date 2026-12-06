@@ -1,5 +1,7 @@
 import { ResponsiveGlobalEnergyPies } from "./components/GlobalEnergyPies";
 import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
+import { FossilChangeExplorer } from "./components/FossilChangeChart";
+import { EnergyTransitionExplorer } from "./components/EnergyTransitionScatter";
 
 import "./App.css";
 
@@ -54,15 +56,16 @@ function App() {
 
       {/* 03: CHANGE IN FOSSIL ENERGY CONSUMPTION */}
 
-      <section className="chapter fossil-change-chapter">
-        <h2>Who is moving away from fossil fuels?</h2>
+      <section className="chapter transition-chapter">
+        <h2>Is renewable energy replacing fossil fuels?</h2>
 
         <p className="chapter-intro">
-          While some countries have reduced their fossil energy consumption,
-          others continue to use more coal, oil and gas.
+          The growth of renewable energy tells only part of the story. In some
+          countries, it coincides with declining fossil energy consumption. In
+          others, both continue to grow.
         </p>
 
-        {/* FossilChangeChart will be added here */}
+        <EnergyTransitionExplorer />
       </section>
 
       {/* CONCLUSION */}

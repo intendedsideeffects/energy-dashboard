@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { ResponsiveEnergyMap } from "./EnergyMap";
 import { ResponsiveEnergyTimeline } from "./EnergyTimeline";
-import { worldData, storyColors } from "../data/energy-story";
+import { worldData, storyColors, formatTWh } from "../data/energy-story";
 
 const energyMix = [
   { key: "fossil", label: "Fossil fuels" },
@@ -17,47 +17,52 @@ export const CountryEnergyExplorer = () => {
 
   return (
     <figure className="energy-explorer">
-      <div className="hero-content">
-        <div className="hero-interaction">
-          <div className="hero-selected-year">{year}</div>
+      <div className="explorer-header">
+        <div className="explorer-year">{year}</div>
 
-          <div className="energy-timeline-container">
-            <ResponsiveEnergyTimeline year={year} onChange={setYear} />
+        {selected && (
+          <div className="explorer-total">
+            <span>{formatTWh(selected.total)} TWh</span>
+            <span>Global energy consumption</span>
           </div>
+        )}
+      </div>
 
-          <p className="hero-instruction">Drag the timeline to explore.</p>
+      <div className="energy-map-container">
+        <ResponsiveEnergyMap year={year} />
+      </div>
 
-          {selected && (
-            <div className="hero-energy-mix">
-              {energyMix.map(({ key, label }) => (
-                <div
-                  key={key}
-                  className="hero-energy-mix-item"
-                  style={{
-                    color: key === "nuclear" ? "#777972" : storyColors[key],
-                  }}
-                >
-                  <span className="hero-energy-mix-value">
-                    {((selected[key] / selected.total) * 100).toFixed(1)}%
-                  </span>
+      <div className="explorer-timeline">
+        <div className="energy-timeline-container">
+          <ResponsiveEnergyTimeline year={year} onChange={setYear} />
+        </div>
 
-                  <span className="hero-energy-mix-label">{label}</span>
-                </div>
-              ))}
+        <p className="explorer-instruction">Drag the timeline to explore.</p>
+      </div>
+
+      {selected && (
+        <div className="explorer-energy-mix">
+          {energyMix.map(({ key, label }) => (
+            <div
+              key={key}
+              className="explorer-energy-mix-item"
+              style={{
+                color: key === "nuclear" ? "#777972" : storyColors[key],
+              }}
+            >
+              <span className="explorer-energy-mix-value">
+                {((selected[key] / selected.total) * 100).toFixed(1)}%
+              </span>
+
+              <span className="explorer-energy-mix-label">{label}</span>
             </div>
-          )}
+          ))}
         </div>
-      </div>
+      )}
 
-      <div className="hero-map">
-        <div className="energy-map-container">
-          <ResponsiveEnergyMap year={year} />
-        </div>
-      </div>
-
-      <figcaption className="hero-map-caption">
+      <figcaption className="source">
         Circle area represents national primary energy consumption. Colours
-        indicate energy sources.
+        indicate energy sources. Selected countries.
       </figcaption>
     </figure>
   );
