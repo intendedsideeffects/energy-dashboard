@@ -678,10 +678,11 @@ footer {
   position: relative;
   grid-column: auto;
   grid-row: auto;
-  width: 100%;
+  width: 115%;
   height: clamp(400px, 72vh, 760px);
   min-width: 0;
   margin: 0;
+  margin-left: -15%;
   padding: 0;
   inset: auto;
   overflow: visible;
@@ -765,5 +766,172 @@ footer {
 
   .hero-map-caption {
     margin-top: 8px;
+  }
+}
+/* ========================================
+   MAP ANNOTATIONS
+   ======================================== */
+
+.map-annotations {
+  pointer-events: none;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.map-annotation {
+  animation: annotation-appear 300ms ease-out;
+}
+
+.map-annotation-title {
+  fill: #242625;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.map-annotation-text {
+  fill: #242625;
+  font-weight: 400;
+}
+
+@keyframes annotation-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-annotation {
+    animation: none;
+  }
+}
+
+/* ========================================
+   ARTICLE OPENING
+   ======================================== */
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  min-height: 85svh;
+  padding: 48px 0 64px;
+}
+
+.opening-copy {
+  width: 100%;
+  text-align: center;
+}
+
+.opening h1 {
+  margin: 24px 0;
+  font-size: clamp(52px, 6.5vw, 108px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.opening-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.opening-figure {
+  width: 100%;
+  max-width: 1050px;
+  min-width: 0;
+  margin: 0 auto;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.opening-chart {
+  width: 100%;
+  height: clamp(240px, 30vw, 420px);
+  min-width: 0;
+  overflow: visible;
+}
+
+.opening-chart svg {
+  display: block;
+  overflow: visible;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.hero-pie-year {
+  fill: var(--ink);
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+}
+
+.hero-pie-value {
+  fill: var(--muted);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.opening-mobile-legend {
+  display: none;
+}
+
+.opening-fossil {
+  color: var(--fossil);
+}
+
+.opening-nuclear {
+  color: var(--muted);
+}
+
+.opening-renewable {
+  color: var(--renewable);
+}
+
+.opening-figure .source {
+  margin-top: 16px;
+  text-align: center;
+}
+
+@container (width < 650px) {
+  .opening-mobile-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 1000px) {
+  .opening-chart {
+    height: 340px;
+  }
+}
+
+@media (max-width: 750px) {
+  .opening {
+    min-height: auto;
+    gap: 24px;
+    padding: 32px 0 56px;
+  }
+
+  .opening h1 {
+    font-size: clamp(52px, 10vw, 76px);
+  }
+
+  .opening-chart {
+    height: 280px;
+  }
+}
+
+@media (max-width: 400px) {
+  .opening-chart {
+    height: 210px;
   }
 }

@@ -1,8 +1,11 @@
 import { useRef, useMemo, useState } from "react";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
+
 import { useDimensions } from "../hooks/use-dimensions";
 import { countryData, storyColors } from "../data/energy-story";
+import { MapAnnotations } from "./MapAnnotations";
+
 import world from "../data/world.json";
 
 const countries = feature(world, world.objects.countries);
@@ -45,6 +48,7 @@ export const EnergyMap = ({ width, height, year }) => {
       geography,
     );
   }, [width, height]);
+
   if (!width || !height || !projection) return null;
 
   const path = d3.geoPath(projection);
@@ -52,7 +56,7 @@ export const EnergyMap = ({ width, height, year }) => {
   const radius = d3
     .scaleSqrt()
     .domain([0, maxConsumption])
-    .range([0, Math.min(width * 0.049, height * 0.12)]);
+    .range([0, Math.min(width * 0.045, height * 0.11)]);
 
   const selectedCountries = countryData
     .map(({ country, values }) => {
@@ -75,6 +79,8 @@ export const EnergyMap = ({ width, height, year }) => {
 
   return (
     <svg width={width} height={height}>
+      {/* World geography */}
+
       <g className="map-geography">
         {countries.features
           .filter((d) => d.properties.name !== "Antarctica")
@@ -89,14 +95,25 @@ export const EnergyMap = ({ width, height, year }) => {
           ))}
       </g>
 
+      {/* Country energy mix */}
+
       <g>
         {selectedCountries.map((d) => {
           const r = radius(d.total);
 
           const segments = pie([
-            { key: "fossil", value: d.fossil },
-            { key: "nuclear", value: d.nuclear },
-            { key: "renewable", value: d.renewable },
+            {
+              key: "fossil",
+              value: d.fossil,
+            },
+            {
+              key: "nuclear",
+              value: d.nuclear,
+            },
+            {
+              key: "renewable",
+              value: d.renewable,
+            },
           ]);
 
           const arc = d3.arc().innerRadius(0).outerRadius(r);
@@ -133,16 +150,33 @@ Renewables: ${d3.format(".1%")(d.renewable / d.total)}`}
           );
         })}
       </g>
+
+      {/* Historical storytelling */}
+
+      <MapAnnotations
+        width={width}
+        height={height}
+        year={year}
+        countries={selectedCountries}
+        radius={radius}
+      />
     </svg>
   );
 };
 
 export const ResponsiveEnergyMap = (props) => {
   const chartRef = useRef(null);
+
   const { width, height } = useDimensions(chartRef);
 
   return (
-    <div ref={chartRef} style={{ width: "100%", height: "100%" }}>
+    <div
+      ref={chartRef}
+      style={{
+        width: "100%",
+        height: "100%",
+      }}
+    >
       <EnergyMap width={width} height={height} {...props} />
     </div>
   );

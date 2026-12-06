@@ -1,6 +1,7 @@
 import { useState } from "react";
 import * as d3 from "d3";
 
+import { ResponsiveGlobalEnergyPies } from "./components/GlobalEnergyPies";
 import { ResponsiveEnergyComparison } from "./components/EnergyComparison";
 import { ResponsiveStoryAreaChart } from "./components/StoryAreaChart";
 import { CountrySmallMultiples } from "./components/CountrySmallMultiples";
@@ -8,7 +9,6 @@ import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
 import { Legend } from "./components/Legend";
 
 import { firstYear, lastYear } from "./data/energy-summary";
-
 import { worldData, storyColors, storyLabels } from "./data/energy-story";
 
 import "./App.css";
@@ -32,8 +32,28 @@ function App() {
     <main className="article">
       {/* HERO */}
 
-      <header className="hero">
-        <CountryEnergyExplorer />
+      <header className="opening">
+        <div className="opening-copy">
+          <div className="eyebrow">Global energy / 1965–2024</div>
+
+          <h1>Our fossil world</h1>
+
+          <p className="opening-lead">
+            The share of fossil fuels has fallen. Yet we consume more than three
+            times as much fossil energy as we did in 1965.
+          </p>
+        </div>
+
+        <figure className="opening-figure">
+          <div className="opening-chart">
+            <ResponsiveGlobalEnergyPies />
+          </div>
+
+          <figcaption className="source">
+            Circle area shows total primary energy consumption. Unallocated
+            energy is excluded from the segments.
+          </figcaption>
+        </figure>
       </header>
 
       {/* CHAPTER 1: RELATIVE VS ABSOLUTE */}
@@ -154,7 +174,26 @@ function App() {
         </p>
       </section>
 
-      {/* CHAPTER 3: NATIONAL TRAJECTORIES */}
+      {/* CHAPTER 3: GEOGRAPHICAL DEVELOPMENT */}
+
+      <section className="chapter map-chapter">
+        <h2>A world in transition</h2>
+
+        <p className="chapter-intro">
+          Global energy consumption has grown, but its geographical distribution
+          has also changed. While some countries have reduced their reliance on
+          fossil fuels, others have seen a rapid increase in energy demand.
+        </p>
+
+        <p className="chapter-intro">
+          Move through time to explore how the size and composition of national
+          energy systems have changed since 1965.
+        </p>
+
+        <CountryEnergyExplorer />
+      </section>
+
+      {/* CHAPTER 4: NATIONAL TRAJECTORIES */}
 
       <section className="chapter">
         <h2>The transition looks different in each country</h2>
