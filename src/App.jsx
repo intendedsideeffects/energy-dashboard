@@ -1,21 +1,13 @@
 import { useState } from "react";
 import * as d3 from "d3";
 
-import { ResponsiveWaffleChart } from "./components/WaffleChart";
 import { ResponsiveEnergyComparison } from "./components/EnergyComparison";
 import { ResponsiveStoryAreaChart } from "./components/StoryAreaChart";
 import { CountrySmallMultiples } from "./components/CountrySmallMultiples";
 import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
-
 import { Legend } from "./components/Legend";
-import { YearSlider } from "./components/YearSlider";
 
-import {
-  globalEnergy,
-  firstYear,
-  lastYear,
-  formatShare,
-} from "./data/energy-summary";
+import { firstYear, lastYear } from "./data/energy-summary";
 
 import { worldData, storyColors, storyLabels } from "./data/energy-story";
 
@@ -34,30 +26,13 @@ const totalRatio = lastYear.total / firstYear.total;
 const formatChange = d3.format("+.0f");
 
 function App() {
-  const [selectedYear, setSelectedYear] = useState(lastYear.year);
   const [areaYear, setAreaYear] = useState(null);
-
-  const selectedData = globalEnergy.find((d) => d.year === selectedYear);
 
   return (
     <main className="article">
       {/* HERO */}
 
       <header className="hero">
-        <div className="eyebrow">Global energy / 1965–2024</div>
-
-        <h1>
-          Our fossil
-          <br />
-          world
-        </h1>
-
-        <p className="hero-intro">
-          In 2024, more than 80% of the energy we used worldwide came from coal,
-          oil and gas. But how has our energy consumption changed over the past
-          six decades?
-        </p>
-
         <CountryEnergyExplorer />
       </header>
 
@@ -217,7 +192,7 @@ function App() {
           ))}
         </div>
 
-        <CountryEnergyExplorer />
+        <CountrySmallMultiples />
 
         <p className="source">
           Primary energy consumption in TWh. Each country has its own vertical

@@ -30,20 +30,21 @@ export const EnergyMap = ({ width, height, year }) => {
   const projection = useMemo(() => {
     if (!width || !height) return null;
 
+    const geography = {
+      type: "FeatureCollection",
+      features: countries.features.filter(
+        (d) => d.properties.name !== "Antarctica",
+      ),
+    };
+
     return d3.geoNaturalEarth1().fitExtent(
       [
         [12, 12],
         [width - 12, height - 12],
       ],
-      {
-        type: "FeatureCollection",
-        features: countries.features.filter(
-          (d) => d.properties.name !== "Antarctica",
-        ),
-      },
+      geography,
     );
   }, [width, height]);
-
   if (!width || !height || !projection) return null;
 
   const path = d3.geoPath(projection);

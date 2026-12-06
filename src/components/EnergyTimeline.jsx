@@ -6,25 +6,22 @@ import { worldData, storyColors, storyKeys } from "../data/energy-story";
 export const EnergyTimeline = ({ width, height, year, onChange }) => {
   const clipId = useId();
 
-  if (!width || height <= 38) return null;
+  if (width < 100 || height < 60) return null;
 
-  const minYear = d3.min(worldData, (d) => d.year);
-  const maxYear = d3.max(worldData, (d) => d.year);
+  const [minYear, maxYear] = d3.extent(worldData, (d) => d.year);
 
-  const padding = 8;
-  const chartHeight = height - 34;
+  const left = 10;
+  const right = width - 10;
+  const bottom = height - 26;
 
-  const stackedData = d3.stack().keys(storyKeys)(worldData);
+  const stack = d3.stack().keys(storyKeys)(worldData);
 
-  const x = d3
-    .scaleLinear()
-    .domain([minYear, maxYear])
-    .range([padding, width - padding]);
+  const x = d3.scaleLinear().domain([minYear, maxYear]).range([left, right]);
 
   const y = d3
     .scaleLinear()
-    .domain([0, d3.max(stackedData, (layer) => d3.max(layer, (d) => d[1]))])
-    .range([chartHeight, 4]);
+    .domain([0, d3.max(stack, (layer) => d3.max(layer, (d) => d[1]))])
+    .range([bottom, 4]);
 
   const area = d3
     .area()
@@ -32,20 +29,22 @@ export const EnergyTimeline = ({ width, height, year, onChange }) => {
     .y0((d) => y(d[0]))
     .y1((d) => y(d[1]));
 
-  const ticks = width < 500 ? [1965, 1990, 2024] : [1965, 1980, 2000, 2024];
+  const markerX = x(year);
+
+  const ticks =
+    width < 280 ? [minYear, 1995, maxYear] : [minYear, 1980, 2000, maxYear];
 
   return (
     <div className="energy-timeline-inner">
       <svg width={width} height={height}>
         <defs>
           <clipPath id={clipId}>
-            <rect x={0} y={0} width={x(year)} height={chartHeight} />
+            <rect x={0} y={0} width={markerX} height={bottom} />
           </clipPath>
         </defs>
 
-        {/* Muted timeline */}
-
-        {stackedData.map((layer) => (
+        {/* Future energy consumption */}
+        {stack.map((layer) => (
           <path
             key={layer.key}
             d={area(layer)}
@@ -54,10 +53,9 @@ export const EnergyTimeline = ({ width, height, year, onChange }) => {
           />
         ))}
 
-        {/* Timeline up to selected year */}
-
+        {/* Historical energy consumption */}
         <g clipPath={`url(#${clipId})`}>
-          {stackedData.map((layer) => (
+          {stack.map((layer) => (
             <path
               key={layer.key}
               d={area(layer)}
@@ -66,24 +64,38 @@ export const EnergyTimeline = ({ width, height, year, onChange }) => {
           ))}
         </g>
 
-        {/* Baseline */}
-
+        {/* Selected year */}
         <line
-          x1={padding}
-          x2={width - padding}
-          y1={chartHeight}
-          y2={chartHeight}
+          x1={markerX}
+          x2={markerX}
+          y1={y(
+            d3.sum(
+              storyKeys,
+              (key) => worldData.find((d) => d.year === year)[key],
+            ),
+          )}
+          y2={bottom}
+          stroke="#f5f3ee"
+          strokeWidth={1.5}
+          pointerEvents="none"
+        />
+
+        {/* Baseline */}
+        <line
+          x1={left}
+          x2={right}
+          y1={bottom}
+          y2={bottom}
           stroke="#242625"
           strokeWidth={1}
         />
 
         {/* Year labels */}
-
         {ticks.map((tick) => (
           <text
             key={tick}
             x={x(tick)}
-            y={height - 5}
+            y={height - 2}
             textAnchor={
               tick === minYear ? "start" : tick === maxYear ? "end" : "middle"
             }
@@ -94,8 +106,7 @@ export const EnergyTimeline = ({ width, height, year, onChange }) => {
         ))}
       </svg>
 
-      {/* Interactive year slider */}
-
+      {/* Slider integrated into the baseline */}
       <input
         className="energy-timeline-slider"
         type="range"
@@ -105,7 +116,9 @@ export const EnergyTimeline = ({ width, height, year, onChange }) => {
         value={year}
         onChange={(event) => onChange(Number(event.target.value))}
         style={{
-          top: chartHeight - 8,
+          top: bottom - 10,
+          left: left - 10,
+          width: right - left + 20,
         }}
         aria-label="Select year"
       />
@@ -118,7 +131,13 @@ export const ResponsiveEnergyTimeline = (props) => {
   const { width, height } = useDimensions(chartRef);
 
   return (
-    <div ref={chartRef} style={{ width: "100%", height: "100%" }}>
+    <div
+      ref={chartRef}
+      style={{
+        width: "100%",
+        height: "100%",
+      }}
+    >
       <EnergyTimeline width={width} height={height} {...props} />
     </div>
   );
