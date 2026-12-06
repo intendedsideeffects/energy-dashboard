@@ -5,6 +5,7 @@ import { ResponsiveWaffleChart } from "./components/WaffleChart";
 import { ResponsiveEnergyComparison } from "./components/EnergyComparison";
 import { ResponsiveStoryAreaChart } from "./components/StoryAreaChart";
 import { CountrySmallMultiples } from "./components/CountrySmallMultiples";
+import { CountryEnergyExplorer } from "./components/CountryEnergyExplorer";
 
 import { Legend } from "./components/Legend";
 import { YearSlider } from "./components/YearSlider";
@@ -34,71 +35,46 @@ const formatChange = d3.format("+.0f");
 
 function App() {
   const [selectedYear, setSelectedYear] = useState(lastYear.year);
+  const [areaYear, setAreaYear] = useState(null);
 
   const selectedData = globalEnergy.find((d) => d.year === selectedYear);
-
-  const [areaYear, setAreaYear] = useState(null);
 
   return (
     <main className="article">
       {/* HERO */}
 
       <header className="hero">
-        <div className="eyebrow">Global energy / {selectedYear}</div>
+        <div className="eyebrow">Global energy / 1965–2024</div>
 
-        <h1>The age of fossils.</h1>
+        <h1>
+          Our fossil
+          <br />
+          world
+        </h1>
 
         <p className="hero-intro">
-          After decades of renewable growth, the world still runs on fossil
-          fuels.
+          In 2024, more than 80% of the energy we used worldwide came from coal,
+          oil and gas. But how has our energy consumption changed over the past
+          six decades?
         </p>
 
-        <figure className="hero-figure">
-          <div className="hero-visual">
-            <div className="hero-waffle">
-              <ResponsiveWaffleChart data={selectedData} />
-            </div>
-
-            <div className="hero-statistic">
-              <span className="hero-number">
-                {formatShare(selectedData.fossil, selectedData.total)}
-              </span>
-
-              <span className="hero-label">Fossil fuels</span>
-            </div>
-          </div>
-
-          <div className="hero-slider-row">
-            <YearSlider
-              year={selectedYear}
-              minYear={firstYear.year}
-              maxYear={lastYear.year}
-              onChange={setSelectedYear}
-            />
-
-            <span className="selected-year">{selectedYear}</span>
-          </div>
-
-          <figcaption>
-            <Legend />
-          </figcaption>
-        </figure>
-
-        <p className="source">
-          Global primary energy consumption · Our World in Data
-        </p>
+        <CountryEnergyExplorer />
       </header>
 
       {/* CHAPTER 1: RELATIVE VS ABSOLUTE */}
 
       <section className="chapter">
-        <div className="eyebrow">The other side of progress</div>
-
-        <h2>A smaller share. A bigger footprint.</h2>
+        <h2>What percentages don't tell us</h2>
 
         <p className="chapter-intro">
-          Fossil fuels account for a smaller share of a much larger energy
-          system.
+          In 1965, fossil fuels accounted for around 93% of global energy
+          consumption. By 2024, that share had fallen to 81%. At first glance,
+          this looks like progress.
+        </p>
+
+        <p className="chapter-intro">
+          But percentages only tell us how energy is divided between different
+          sources. They tell us nothing about how much energy we actually use.
         </p>
 
         <div className="perspective-grid">
@@ -146,17 +122,28 @@ function App() {
         </div>
 
         <Legend />
+
+        <p className="story-text">
+          The world now consumes more than four times as much energy as it did
+          in 1965. Although fossil fuels make up a smaller part of the energy
+          mix, we use more than three times as much of them.
+        </p>
       </section>
 
       {/* CHAPTER 2: HISTORICAL DEVELOPMENT */}
 
       <section className="chapter">
-        <div className="eyebrow">Six decades of growth</div>
-
-        <h2>Addition, not replacement.</h2>
+        <h2>Sixty years of growing demand</h2>
 
         <p className="chapter-intro">
-          Renewables have expanded within a growing global energy system.
+          Over the past six decades, the world has added new sources of energy.
+          Nuclear power became more widely used, followed much later by the
+          rapid growth of wind and solar power.
+        </p>
+
+        <p className="chapter-intro">
+          Yet the older sources of energy have not disappeared. As renewables
+          have grown, so has our overall demand for energy.
         </p>
 
         <figure className="global-area-figure">
@@ -180,19 +167,39 @@ function App() {
         </figure>
 
         <Legend />
+
+        <p className="story-text">
+          Looking at the global picture, renewable energy has so far largely
+          been added to the existing energy system rather than replacing fossil
+          fuels.
+        </p>
+
+        <p className="story-text">
+          But not every country has followed the same path.
+        </p>
       </section>
 
       {/* CHAPTER 3: NATIONAL TRAJECTORIES */}
 
       <section className="chapter">
-        <div className="eyebrow">Beyond the global average</div>
-
-        <h2>Not one transition.</h2>
+        <h2>The transition looks different in each country</h2>
 
         <p className="chapter-intro">
-          The global energy transition takes very different shapes across
-          countries. Where are renewables replacing fossil fuels, and where are
-          they simply adding to them?
+          In China, India and Vietnam, energy consumption has grown rapidly.
+          These countries have expanded their use of renewable energy, but they
+          are also using more fossil fuels than they did decades ago.
+        </p>
+
+        <p className="chapter-intro">
+          In Germany and the United Kingdom, the picture looks different. Fossil
+          energy consumption has fallen from earlier levels while renewables
+          have become a larger part of the energy mix.
+        </p>
+
+        <p className="chapter-intro">
+          Other countries have taken different routes. Brazil has long relied on
+          renewable sources such as hydropower, while France has relied heavily
+          on nuclear power for electricity generation.
         </p>
 
         <div className="legend">
@@ -210,26 +217,40 @@ function App() {
           ))}
         </div>
 
-        <CountrySmallMultiples />
+        <CountryEnergyExplorer />
 
         <p className="source">
           Primary energy consumption in TWh. Each country has its own vertical
           scale. Compare trajectories, not absolute chart heights. Unallocated
           energy is excluded.
         </p>
+
+        <p className="story-text">
+          These differences matter. A growing share of renewables can mean very
+          different things depending on whether a country's overall energy
+          consumption is rising, falling or staying roughly the same.
+        </p>
       </section>
 
       {/* CONCLUSION */}
 
-      <section className="conclusion">
-        <div className="eyebrow">
-          The difference between growth and transition
-        </div>
+      <section className="chapter conclusion">
+        <h2>The future of fossil fuels</h2>
 
-        <p>
-          <span className="renewable-text">More renewable energy.</span>
-          <br />
-          Not yet less fossil energy.
+        <p className="chapter-intro">
+          The growth of renewable energy is real. So is the continued growth of
+          global fossil energy consumption. Both can happen at the same time.
+        </p>
+
+        <p className="chapter-intro">
+          If the goal is to move away from fossil fuels, producing more
+          renewable energy is only part of the challenge. The other part is
+          reducing the amount of coal, oil and gas we use.
+        </p>
+
+        <p className="chapter-intro">
+          Some countries have already begun to do this. Globally, however, we
+          have yet to see a sustained decline in fossil energy consumption.
         </p>
       </section>
 

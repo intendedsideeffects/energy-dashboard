@@ -1,27 +1,33 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 export const useDimensions = (targetRef) => {
-  const getDimensions = () => {
-    return {
-      width: targetRef.current ? targetRef.current.offsetWidth : 0,
-      height: targetRef.current ? targetRef.current.offsetHeight : 0,
-    };
-  };
-
-  const [dimensions, setDimensions] = useState(getDimensions);
-
-  const handleResize = () => {
-    setDimensions(getDimensions());
-  };
-
-  useEffect(() => {
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const [dimensions, setDimensions] = useState({
+    width: 0,
+    height: 0,
+  });
 
   useLayoutEffect(() => {
-    handleResize();
-  }, []);
+    const element = targetRef.current;
+
+    if (!element) return;
+
+    const updateDimensions = () => {
+      setDimensions({
+        width: element.offsetWidth,
+        height: element.offsetHeight,
+      });
+    };
+
+    updateDimensions();
+
+    const observer = new ResizeObserver(updateDimensions);
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [targetRef]);
 
   return dimensions;
 };
