@@ -4,7 +4,6 @@ import { feature } from "topojson-client";
 
 import { useDimensions } from "../hooks/use-dimensions";
 import { countryData, storyColors } from "../data/energy-story";
-import { MapAnnotations } from "./MapAnnotations";
 
 import world from "../data/world.json";
 
@@ -150,16 +149,6 @@ Renewables: ${d3.format(".1%")(d.renewable / d.total)}`}
           );
         })}
       </g>
-
-      {/* Historical storytelling */}
-
-      <MapAnnotations
-        width={width}
-        height={height}
-        year={year}
-        countries={selectedCountries}
-        radius={radius}
-      />
     </svg>
   );
 };
